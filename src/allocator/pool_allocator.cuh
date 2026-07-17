@@ -75,7 +75,10 @@ class PoolAllocator {
   uint32_t* d_pool;
 
   static constexpr uint64_t NODE_SIZE = 32;
-  static constexpr uint64_t MAX_NODES = 1 << 25;
+#ifndef GPUBTREE_MAX_NODES
+#define GPUBTREE_MAX_NODES (1 << 25)
+#endif
+  static constexpr uint64_t MAX_NODES = GPUBTREE_MAX_NODES;
   static constexpr uint64_t MAX_SIZE = MAX_NODES * NODE_SIZE;  // 4 GBs of memory
   uint32_t* d_count;
 };
